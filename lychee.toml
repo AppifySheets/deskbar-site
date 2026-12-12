@@ -20,7 +20,12 @@ include_fragments = "anchor-only"
 # Links to deskbar.app itself (canonical, og:url, the sitemap) point at the live site,
 # which is not what a pull request should be judged on, and they fail before the domain
 # is connected. Everything else, GitHub included, is checked for real.
-exclude = ["^https://deskbar\\.app"]
+exclude = [
+  "^https://deskbar\\.app",
+  # The docs show example GitHub links (a made-up repository, "github.com/example/site/pull/18")
+  # in sample task text. They are placeholders and return 404 by design.
+  "^https://github\\.com/example/",
+]
 
 # mailto: links are not checked: there is no reliable way to test a mailbox.
 include_mail = false
