@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="20" role="img" aria-label="Start a Deskbar task">
+  <title>Start a Deskbar task</title>
+  <!-- Flat two-tone badge in the shields.io style, hand-written so it needs no external font
+       or service. Left: a dark tile with three bars (the floating bar's rows). Right: the
+       site's accent indigo (--indigo in /css/site.css) behind white text, which clears 4.5:1
+       and reads on GitHub's light and dark themes alike. -->
+  <clipPath id="r"><rect width="156" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="24" height="20" fill="#1c1c33"/>
+    <rect x="24" width="132" height="20" fill="#4f52d6"/>
+  </g>
+  <g fill="#c4b5fd">
+    <rect x="7" y="5" width="10" height="2" rx="1"/>
+    <rect x="7" y="9" width="10" height="2" rx="1"/>
+    <rect x="7" y="13" width="6" height="2" rx="1"/>
+  </g>
+  <g fill="#fff" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" text-anchor="middle">
+    <text x="90" y="14.5" fill="#010101" fill-opacity=".3" aria-hidden="true">Start a Deskbar task</text>
+    <text x="90" y="14">Start a Deskbar task</text>
+  </g>
+</svg>

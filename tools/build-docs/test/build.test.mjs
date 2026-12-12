@@ -165,3 +165,11 @@ test('void elements are self-closed and validate', () => {
   assert.ok(html.includes('<img src="/img/deskbar-mark-256.png" alt="The Deskbar mark &amp; &quot;logo&quot;" title="Mark &amp; title" />'));
   validate(out);
 });
+
+// An apostrophe in a heading must not leave "39" (marked's &#39; entity) in the heading's id:
+// the docs link to claude-sessions#permission-questions-on-the-tasks-page.
+test('a heading with an apostrophe gets an id without the entity digits', () => {
+  const p = parsePage(page().replace('Body.', "### The task's page\n\nText.").replace('title: A', 'title: Apos'), 'apos.md');
+  const html = renderPage(p, [p], { tag: 'v1.0.0', mediaDir: '' });
+  assert.match(html, /id="the-tasks-page"/);
+});

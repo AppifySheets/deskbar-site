@@ -23,7 +23,12 @@ const DOCS_PATH_IN_REPO = 'docs/features';
 const escapeHtml = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const slugify = s => s.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{N}\s-]/gu, '')
+// The heading text reaches here as marked's HTML, where an apostrophe is the entity &#39;.
+// Left alone, stripping "&" and ";" below would leave "39" in the id ("task39s"), while the
+// docs link to the id a reader expects ("tasks"): manage.md links to
+// claude-sessions#permission-questions-on-the-tasks-page, which failed the link check.
+// So the apostrophe entities are dropped first, like the straight and curly apostrophes.
+const slugify = s => s.toLowerCase().replace(/<[^>]*>/g, '').replace(/&#39;|&#x27;|&apos;/g, '').replace(/[^\p{L}\p{N}\s-]/gu, '')
   .trim().replace(/\s+/g, '-');
 
 /** Splits front matter from the body and checks the required keys. Throws naming `file`. */
