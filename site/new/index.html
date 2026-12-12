@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  New-task link: https://deskbar.app/new#<GitHub issue or pull request URL>. The "Start a
+  Deskbar task" badge (/badge/start-task.svg), put atop an issue or pull request, links
+  here, because GitHub drops a deskbar:// link (see /task/). This page hands the thread's
+  URL on to the deskbar: protocol, deskbar://new/<URL, percent-encoded>, and Deskbar opens
+  a new task for that thread.
+
+  The URL travels in the #fragment, which the browser never sends to a server. Reading it
+  takes a script, kept in its own file (open.js) so the security policy allows exactly that
+  and nothing else. open.js accepts only a GitHub issue or pull request URL, so this page
+  cannot be used to send other text to the protocol handler.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Security policy as meta tags, because GitHub Pages serves fixed response headers. As on
+      every page, plus script-src 'self' for open.js: no inline script, nothing from another
+      site, no connections.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Start a Deskbar task · Deskbar</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07070d" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/new/open.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img src="/img/deskbar-mark-256.png" width="30" height="30" alt="" />
+          Deskbar
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/docs/">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap page">
+      <h1 id="heading">Start a Deskbar task</h1>
+      <p id="status">
+        Deskbar is opening a new task for <a id="thread" href="/">this thread</a>. It needs
+        JavaScript to read the thread from the link.
+      </p>
+      <p>
+        Your browser may ask whether to open Deskbar first. If nothing happens, check that
+        Deskbar is installed and running on this PC.
+      </p>
+      <p>Do not have Deskbar yet? It is free for personal use.</p>
+      <div class="actions">
+        <a class="button button-primary" id="open" href="/">Start the task in Deskbar</a>
+        <a class="button" href="/#download">Download Deskbar</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Deskbar is made by AppifySheets, a brand of Petre Chitashvili.
+          <br />&copy; 2026 Petre Chitashvili. All rights reserved.
+        </p>
+        <nav aria-label="Footer">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms and EULA</a>
+          <a href="/refunds">Refunds</a>
+          <a href="https://github.com/AppifySheets/Deskbar">GitHub</a>
+          <a href="mailto:hello@deskbar.app">hello@deskbar.app</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
