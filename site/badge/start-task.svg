@@ -2,8 +2,10 @@
   <title>Start a Deskbar task</title>
   <!-- Flat two-tone badge in the shields.io style, hand-written so it needs no external font
        or service. Left: a dark tile with three bars (the floating bar's rows). Right: the
-       site's accent indigo (--indigo in /css/site.css) behind white text, which clears 4.5:1
-       and reads on GitHub's light and dark themes alike. -->
+       site's accent indigo (the indigo custom property in /css/site.css) behind white text,
+       which clears 4.5:1 and reads on GitHub's light and dark themes alike.
+       Never write a double hyphen inside this comment: XML forbids it, and browsers then
+       refuse the whole image (the badge showed broken on GitHub for that reason). -->
   <clipPath id="r"><rect width="156" height="20" rx="3" fill="#fff"/></clipPath>
   <g clip-path="url(#r)">
     <rect width="24" height="20" fill="#1c1c33"/>

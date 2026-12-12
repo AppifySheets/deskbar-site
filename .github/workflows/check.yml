@@ -4,6 +4,7 @@
 # What it guards against:
 #   html  - broken or non-standard markup, missing alt text, bad nesting, invalid
 #           attributes, via html-validate with its "recommended" rules (.htmlvalidate.json).
+#   svg   - an SVG that is not well-formed XML, which a browser shows as a broken image.
 #   links - links that go nowhere: a renamed page, a missing image, a #fragment with no
 #           matching id, or a GitHub URL that moved. Uses lychee (lychee.toml).
 #
@@ -67,6 +68,24 @@ jobs:
       # bump it on purpose. A non-zero exit fails the job and lists each problem by line.
       - name: Run html-validate
         run: npx --yes html-validate@11.17.0 "site/**/*.html"
+
+      # Parse every SVG as XML. A browser shows an SVG that is not well-formed XML as a
+      # broken image, with no error anywhere a pull request would see it: the Start a
+      # Deskbar task badge carried a double hyphen inside a comment and showed broken on
+      # every GitHub page. Python's own parser needs nothing installed.
+      - name: Check SVGs are well-formed XML
+        run: |
+          python3 - <<'PY'
+          import glob, sys, xml.dom.minidom
+          bad = 0
+          for path in glob.glob("site/**/*.svg", recursive=True):
+              try:
+                  xml.dom.minidom.parse(path)
+              except Exception as e:
+                  print(f"::error file={path}::{e}")
+                  bad += 1
+          sys.exit(1 if bad else 0)
+          PY
 
   links:
     name: Check links
